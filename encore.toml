@@ -5,4 +5,5 @@ version = "0.1.0"
 encore = ">=0.1.6"
 description = "Operating-system credential storage without plaintext fallback"
 licence = "MIT"
-dependencies = []
+build = "build.enq"
+dependencies = ["sys@std"]

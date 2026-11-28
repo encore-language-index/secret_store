@@ -1,0 +1,19 @@
+//! Native dependencies belong to the credential backend.
+import std::os::{argv, write_file}
+fn main() -> u32 {
+    let output = argv(1_usize).unwrap_or("")
+    let target = argv(2_usize).unwrap_or("")
+    if output == "" {
+        ret 2_u32
+    }
+    let frameworks = if target.contains("-apple-") {
+        "\"Security\",\"CoreFoundation\""
+    } else {
+        ""
+    }
+    ret if write_file(output, "{\"native\":{\"frameworks\":[" + frameworks + "]}}") == 0_i32 {
+        0_u32
+    } else {
+        1_u32
+    }
+}
